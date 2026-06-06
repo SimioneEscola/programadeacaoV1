@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Ação — PEI | Secretaria da Educação SP</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #F5F5F0;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+/* ===== CABEÇALHO PEI ===== */
+.cabecalho-pei {
+  width: 100%;
+  background: #fff;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  min-height: 90px;
+}
+.cabecalho-esq {
+  background: linear-gradient(135deg, #E8A020 0%, #D47C00 40%, #C06A00 100%);
+  display: flex;
+  align-items: center;
+  padding: 16px 28px;
+  min-width: 260px;
+  position: relative;
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 0% 100%);
+  gap: 14px;
+}
+.logo-circulo {
+  width: 56px;
+  height: 56px;
+  border: 3px solid rgba(255,255,255,0.7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-circulo svg { width: 32px; height: 32px; }
+.logo-texto { display: flex; flex-direction: column; }
+.logo-programa { font-size: 10px; color: rgba(255,255,255,0.9); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; }
+.logo-ensino { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.01em; line-height: 1; }
+.logo-integral { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
+
+.cabecalho-dir {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  padding: 12px 28px;
+}
+.escola-id { display: flex; align-items: center; gap: 10px; }
+.escola-sigla {
+  width: 38px; height: 38px;
+  border-radius: 6px;
+  background: #F5EDD8;
+  border: 1px solid #D47C00;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800; color: #C06A00;
+  letter-spacing: 0.05em; flex-shrink: 0;
+}
+.escola-texto { display: flex; flex-direction: column; }
+.escola-nome { font-size: 13px; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
+.escola-sub { font-size: 10px; color: #888; margin-top: 2px; letter-spacing: 0.04em; }
+
+/* ===== NAVBAR INTERNA ===== */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #E0DDD5;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  display: none;
+}
+.navbar.visible { display: flex; }
+.nav-tabs { display: flex; gap: 0; height: 100%; }
+.nav-tab {
+  padding: 0 18px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  cursor: pointer;
+  color: #666;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: #C06A00; }
+.nav-tab.ativo { color: #C06A00; border-bottom-color: #C06A00; font-weight: 600; }
+.nav-user { display: flex; align-items: center; gap: 10px; }
+.chip-user { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: #FDF0DC; color: #7A4500; font-weight: 500; }
+.chip-cargo { font-size: 12px; padding: 4px 12px; border-radius: 20px; }
+.chip-gestor { background: #FDF0DC; color: #7A4500; }
+.chip-prof { background: #E6F1FB; color: #0C447C; }
+.btn-sair {
+  font-size: 12px; padding: 6px 14px;
+  border: 1px solid #ddd; border-radius: 6px;
+  cursor: pointer; background: #fff; color: #555;
+  transition: background 0.15s;
+}
+.btn-sair:hover { background: #f5f5f5; }
+
+/* ===== CONTEÚDO PRINCIPAL ===== */
+main { padding: 24px; max-width: 980px; margin: 0 auto; }
+
+/* ===== TELA DE SELEÇÃO ===== */
+.tela { display: none; }
+.tela.ativa { display: block; }
+
+.intro-box {
+  background: #fff;
+  border: 1px solid #E0DDD5;
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+}
+.intro-box h2 { font-size: 17px; font-weight: 700; color: #1a1a1a; margin-bottom: 10px; text-align: center; }
+.intro-box p { font-size: 13.5px; color: #444; line-height: 1.7; margin-bottom: 10px; }
+.intro-box p:last-child { margin-bottom: 0; }
+
+.grupo-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #888;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #E5E2D8;
+}
+.grupo-perfis { margin-bottom: 28px; }
+.grid-perfis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.perfil-card {
+  background: #fff;
+  border: 1px solid #E0DDD5;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.perfil-card:hover {
+  border-color: #D47C00;
+  background: #FEFAF5;
+  box-shadow: 0 1px 4px rgba(212,124,0,0.08);
+}
+.perfil-card.selecionado {
+  border: 2px solid #D47C00;
+  background: #FDF3E0;
+}
+.avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  flex-shrink: 0;
+}
+.av-g { background: #FDF0DC; color: #7A4500; }
+.av-p { background: #E6F1FB; color: #0C447C; }
+.perfil-info .nome { font-size: 13px; font-weight: 600; color: #1a1a1a; line-height: 1.3; }
+.perfil-info .cargo { font-size: 11px; color: #888; }
+
+/* ===== CAIXA DE SENHA ===== */
+.senha-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+.senha-box {
+  background: #fff;
+  border: 1px solid #E0DDD5;
+  border-radius: 10px;
+  padding: 28px 32px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.senha-box .sb-nome { font-size: 17px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+.senha-box .sb-cargo { font-size: 13px; color: #888; margin-bottom: 20px; }
+.senha-box label { font-size: 12px; font-weight: 600; color: #555; display: block; margin-bottom: 5px; }
+.senha-box input {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid #D5D2C8;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #FAFAF8;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.senha-box input:focus { border-color: #D47C00; background: #fff; }
+.erro-senha { color: #991F1F; font-size: 12.5px; margin-top: 8px; display: none; }
+.btn-entrar {
+  margin-top: 16px; width: 100%;
+  padding: 12px;
+  background: #C97A00;
+  border: none; border-radius: 6px;
+  color: #fff; font-size: 15px; font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-entrar:hover { background: #A86200; }
+.voltar-link {
+  text-align: center; margin-top: 14px;
+  font-size: 12.5px; color: #888; cursor: pointer;
+}
+.voltar-link:hover { color: #C97A00; }
+
+/* ===== FORMULÁRIO PEI ===== */
+.status-bar {
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.sb-pend { background: #FDF3E0; color: #7A4500; border: 1px solid #F0C060; }
+.sb-aprov { background: #EAF5DE; color: #27500A; border: 1px solid #A8D87C; }
+.sb-reprov { background: #FCEBEB; color: #7A1F1F; border: 1px solid #F0A0A0; }
+
+.feedback-card {
+  background: #FFFBF0;
+  border: 1px solid #F0C060;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #7A4500;
+}
+.feedback-card strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; }
+
+.secao {
+  background: #fff;
+  border: 1px solid #E0DDD5;
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+.secao-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+.secao-sub {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+.campo { margin-bottom: 14px; }
+.campo label {
+  font-size: 11.5px; font-weight: 600; color: #555;
+  display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%; padding: 9px 11px;
+  border: 1px solid #D5D2C8;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #FAFAF8;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.campo input:focus,
+.campo textarea:focus { border-color: #D47C00; background: #fff; }
+.campo input:disabled,
+.campo textarea:disabled {
+  background: #F2F0EB;
+  color: #999;
+  cursor: not-allowed;
+}
+.campo textarea { resize: vertical; min-height: 78px; line-height: 1.5; }
+
+/* Tabela competências */
+.comp-bloco { margin-bottom: 20px; }
+.comp-header {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: #C06A00;
+  padding: 6px 0; border-bottom: 2px solid #F0C060;
+  margin-bottom: 10px;
+}
+.aspecto-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 10px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+.aspecto-nome {
+  font-size: 12.5px; color: #555;
+  padding-top: 9px; line-height: 1.4;
+}
+.aspecto-row textarea {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid #D5D2C8;
+  border-radius: 6px;
+  font-size: 13px; font-family: inherit;
+  background: #FAFAF8; color: #1a1a1a;
+  outline: none; resize: vertical; min-height: 62px;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+}
+.aspecto-row textarea:focus { border-color: #D47C00; background: #fff; }
+.aspecto-row textarea:disabled { background: #F2F0EB; color: #999; cursor: not-allowed; }
+
+/* Tabela premissas (visual) */
+.tabela-premissas { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tabela-premissas th {
+  background: #FDF0DC; color: #7A4500;
+  padding: 8px 12px; text-align: left;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  border: 1px solid #E8D0A0;
+}
+.tabela-premissas td {
+  padding: 8px 12px;
+  border: 1px solid #E5E2D8;
+  vertical-align: top;
+}
+.tabela-premissas tr:nth-child(even) td { background: #FAFAF8; }
+
+/* Botões de ação */
+.barra-acoes {
+  display: flex; gap: 10px;
+  margin-top: 8px; padding-top: 18px;
+  border-top: 1px solid #E5E2D8;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px;
+  border: 1px solid #D5D2C8;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; background: #fff; color: #333;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover { background: #F5F2EB; }
+.btn-primary { background: #C97A00; border-color: #C97A00; color: #fff; }
+.btn-primary:hover { background: #A86200; }
+.btn-ok { background: #EAF5DE; border-color: #A8D87C; color: #27500A; }
+.btn-ok:hover { background: #C8E8A0; }
+.btn-no { background: #FCEBEB; border-color: #F0A0A0; color: #7A1F1F; }
+.btn-no:hover { background: #F5C0C0; }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn-link { border: none; background: none; color: #C97A00; padding: 6px 0; cursor: pointer; font-size: 12.5px; }
+.btn-link:hover { text-decoration: underline; }
+
+/* ===== PAINEL GESTÃO ===== */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card {
+  background: #fff;
+  border: 1px solid #E0DDD5;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-num { font-size: 32px; font-weight: 700; color: #1a1a1a; }
+.stat-label { font-size: 11px; color: #888; margin-top: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  text-align: left; padding: 9px 12px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #888; border-bottom: 2px solid #E5E2D8; background: #FAFAF8;
+}
+tbody td { padding: 10px 12px; border-bottom: 1px solid #F0EDE5; color: #1a1a1a; vertical-align: middle; }
+tbody tr:hover td { background: #FDFAF5; }
+
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+.t-vazio { background: #F2F0EB; color: #888; }
+.t-pend { background: #FDF3E0; color: #7A4500; }
+.t-aprov { background: #EAF5DE; color: #27500A; }
+.t-reprov { background: #FCEBEB; color: #7A1F1F; }
+
+.prog-wrap { display: flex; align-items: center; gap: 8px; }
+.prog-bar { height: 6px; background: #EAE7DF; border-radius: 3px; overflow: hidden; width: 80px; flex-shrink: 0; }
+.prog-fill { height: 100%; background: #C97A00; border-radius: 3px; transition: width 0.3s; }
+.prog-pct { font-size: 12px; color: #888; min-width: 30px; }
+
+/* ===== MODAL REVISÃO ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.40);
+  display: flex; align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+.modal-box {
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #E0DDD5;
+  padding: 28px;
+  width: 100%;
+  max-width: 720px;
+  position: relative;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.modal-head h2 { font-size: 16px; font-weight: 700; }
+.modal-head .sub { font-size: 12px; color: #888; margin-top: 2px; }
+.btn-fechar { background: none; border: 1px solid #ddd; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 18px; color: #888; line-height: 1; }
+.btn-fechar:hover { background: #f5f5f5; }
+
+.modal-divider { height: 1px; background: #E5E2D8; margin: 16px 0; }
+.modal-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #888; margin-bottom: 4px; }
+.modal-val { font-size: 13px; color: #1a1a1a; margin-bottom: 12px; line-height: 1.5; }
+.modal-val em { color: #aaa; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: #27500A; color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  z-index: 9999;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  transition: opacity 0.4s;
+}
+
+/* Rodapé */
+.rodape {
+  text-align: center; padding: 24px;
+  font-size: 11px; color: #aaa;
+  border-top: 1px solid #E5E2D8;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== CABEÇALHO FIEL AO MODELO ===== -->
+<header>
+  <div class="cabecalho-pei">
+    <div class="cabecalho-esq">
+      <div class="logo-circulo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="white" stroke-width="2.5" fill="none"/>
+          <path d="M12 20 Q20 10 28 20 Q20 30 12 20Z" fill="white" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="logo-texto">
+        <span class="logo-programa">Programa</span>
+        <span class="logo-ensino">ENSINO</span>
+        <span class="logo-integral">INTEGRAL</span>
+      </div>
+    </div>
+    <div class="cabecalho-dir">
+      <div class="escola-id">
+        <div class="escola-sigla">EE</div>
+        <div class="escola-texto">
+          <div class="escola-nome">Luiz Simioni Sobrinho</div>
+          <div class="escola-sub">Programa Ensino Integral</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-cabeçalho texto introdutório (visível na tela de seleção) -->
+  <div id="intro-header" style="background:#fff; border-bottom:1px solid #E0DDD5; padding:20px 32px 18px;">
+    <h1 style="font-size:17px; font-weight:700; text-align:center; margin-bottom:12px; color:#1a1a1a;">Programa de Ação - PEI</h1>
+    <p style="font-size:13.5px; color:#333; line-height:1.7; margin-bottom:10px;">
+      O Programa de Ação tem o objetivo de sistematizar as ações pedagógicas de cada profissional da escola. Este documento deverá ser articulado ao Plano de Ação da Escola e aos Guias de Aprendizagem (no caso da atuação como professor e PCA). Os princípios e as premissas do programa precisarão estar presentes nas ações pedagógicas que a escola desenvolve; para isso, o programa de ação tem como base o mapa de competências, que é um importante recurso para mensurar as práticas pedagógicas elaboradas pelos educadores.
+    </p>
+    <p style="font-size:13px; color:#555; line-height:1.6;">
+      <strong>Obs.:</strong> Consultar Mapa de Competências no Caderno Modelo Pedagógico e de Gestão do Programa Ensino Integral – Caderno do Gestor.
+    </p>
+  </div>
+
+  <!-- Navbar (visível após login) -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-tabs" id="nav-tabs"></div>
+    <div class="nav-user">
+      <span class="chip-user" id="hdr-nome">—</span>
+      <span class="chip-cargo" id="hdr-cargo">—</span>
+      <button class="btn-sair" onclick="sair()">&#x2190; Sair</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== TELA 1: SELEÇÃO DE PERFIL ===== -->
+  <div id="tela-select" class="tela ativa">
+    <div class="grupo-perfis">
+      <div class="grupo-label">&#9632; Equipe Gestora — selecione seu perfil</div>
+      <div class="grid-perfis" id="grid-gestores"></div>
+    </div>
+    <div class="grupo-perfis">
+      <div class="grupo-label">&#9632; Professores — selecione seu perfil</div>
+      <div class="grid-perfis" id="grid-profs"></div>
+    </div>
+    <div id="senha-wrap" class="senha-wrap" style="display:none">
+      <div class="senha-box">
+        <div class="sb-nome" id="sb-nome">—</div>
+        <div class="sb-cargo" id="sb-cargo">—</div>
+        <label for="senha-input">Senha de acesso</label>
+        <input type="password" id="senha-input" placeholder="Digite sua senha" autocomplete="current-password">
+        <div class="erro-senha" id="erro-senha">&#9888; Senha incorreta. Tente novamente.</div>
+        <button class="btn-entrar" onclick="entrar()">Entrar &rarr;</button>
+        <div class="voltar-link" onclick="voltarSelecao()">&#8592; Voltar à seleção de perfil</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TELA 2: ÁREA INTERNA ===== -->
+  <div id="tela-app" class="tela">
+    <div id="app-content"></div>
+  </div>
+</main>
+
+<!-- ===== MODAL REVISÃO GESTOR ===== -->
+<div class="modal-overlay" id="modal" style="display:none" onclick="fecharModalFora(event)">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<footer class="rodape">
+  Programa Ensino Integral — Secretaria da Educação do Estado de São Paulo &nbsp;|&nbsp; Sistema de Programa de Ação PEI
+</footer>
+
+<script>
+// ==================== DADOS ====================
+const GESTORES = [
+  { nome: "Raffael", cargo: "Diretor", senha: "265844" },
+  { nome: "Guilherme", cargo: "Vice-Diretor", senha: "Gu#47$v" },
+  { nome: "Ricardo", cargo: "Vice-Diretor", senha: "Ri!82*w" },
+  { nome: "Gisele", cargo: "CGPG", senha: "Gi%51&c" },
+  { nome: "Silvana", cargo: "CGPG", senha: "Si@36#g" }
+];
+
+const PROFS = [
+  { nome: "Ana Paula Dos Santos", senha: "F9!!n3" },
+  { nome: "Andreia Brandao Braga", senha: "hD5yY&" },
+  { nome: "Angelo Jose Costa", senha: "Dcf3%W" },
+  { nome: "Carlos Pereira De Souza", senha: "1uhWD!" },
+  { nome: "Sandra", senha: "6I!K6z" },
+  { nome: "Cleusa Da Silva Salomao", senha: "gVT*t8" },
+  { nome: "Edson Gomes", senha: "@iZ28R" },
+  { nome: "Efigenia Do Rosario Araujo", senha: "nl3Y@k" },
+  { nome: "Elaine Francisca Rodrigues", senha: "L6n0!7" },
+  { nome: "Eliana Macedo Da Mota Castro", senha: "iC!f8i" },
+  { nome: "Gilson Santos Silva", senha: "DNlE0$" },
+  { nome: "Helio Da Silva", senha: "3H%WkA" },
+  { nome: "Jessica Amaral Dos Santos", senha: "Y&5iHq" },
+  { nome: "Livia Cristiane Alves Pereira", senha: "8G#qr7" },
+  { nome: "Luci Mary Venancio De Andrade Ligasacchi", senha: "W@B9@k" },
+  { nome: "Marcia Dos Reis Gaspar", senha: "@8zNYx" },
+  { nome: "Paulo Domingos Da Silva Pereira", senha: "ao4%*R" },
+  { nome: "Ricardo Costa Dobrowisch", senha: "&Ei1on" },
+  { nome: "Rita De Cassia Franca", senha: "u#lV7U" },
+  { nome: "Rodrigo Alves Da Silva", senha: "j34!Lu" },
+  { nome: "Santana Alves De Macedo", senha: "Zy&dF5" },
+  { nome: "Silvia Cirlene Pultrini", senha: "c!H3cR" },
+  { nome: "Sueli Maria Dos Santos Anjos", senha: "JN5h8&" },
+  { nome: "Valderlane Lucia Da Silva", senha: "j$fU2B" },
+  { nome: "Wallace Viana Evangelista", senha: "t%9Bk1" },
+  { nome: "Ysmaylla Karamy De Moura Barbosa", senha: "JxA&F1" }
+];
+
+const COMPETENCIAS = [
+  { premissa: "Protagonismo", num: "1", titulo: "Protagonismo",
+    aspectos: ["Respeito à individualidade", "Promoção do Protagonismo Juvenil", "Protagonismo Sênior"] },
+  { premissa: "Formação Continuada", num: "2", titulo: "Domínio do Conhecimento e Contextualização",
+    aspectos: ["Domínio do Conhecimento", "Didática", "Contextualização"] },
+  { premissa: "Formação Continuada", num: "3", titulo: "Disposição ao Autodesenvolvimento Contínuo",
+    aspectos: ["Formação contínua", "Devolutivas", "Disposição para mudança"] },
+  { premissa: "Excelência em Gestão", num: "4", titulo: "Comprometimento com o Processo e Resultado",
+    aspectos: ["Planejamento", "Execução", "Reavaliação"] },
+  { premissa: "Corresponsabilidade", num: "5", titulo: "Relacionamento e Corresponsabilidade",
+    aspectos: ["Relacionamento e Colaboração", "Corresponsabilidade"] },
+  { premissa: "Replicabilidade", num: "6", titulo: "Solução e Criatividade",
+    aspectos: ["Visão crítica", "Foco em solução", "Criatividade"] },
+  { premissa: "Replicabilidade", num: "7", titulo: "Difusão e Multiplicação",
+    aspectos: ["Registro de boas práticas", "Difusão", "Multiplicação"] }
+];
+
+// ==================== ESTADO ====================
+let DB = {};
+let session = { perfil: null, tipo: null, cargo: null };
+let perfilSelecionado = null;
+let tipoSelecionado = null;
+let tabAtual = 0;
+
+// ==================== PERSISTÊNCIA ====================
+function loadDB() {
+  try { const s = localStorage.getItem('pei_db_v2'); if (s) DB = JSON.parse(s); } catch(e) { DB = {}; }
+}
+function saveDB() {
+  try { localStorage.setItem('pei_db_v2', JSON.stringify(DB)); } catch(e) {}
+}
+loadDB();
+
+function getDados(key) {
+  if (!DB[key]) {
+    DB[key] = {
+      status: 'vazio', ee: 'FE 1', nomeProf: '', funcao: '', ultimaRevisao: '', dataElab: '',
+      atrib: '', compsNec: '', idesp: '', metaIdesp: '',
+      prio: '', causas: '', resEsp: '', descAtiv: '',
+      pcg: '', diretor: '', supervisor: '',
+      acoes: {}, feedback: ''
+    };
+  }
+  return DB[key];
+}
+
+// ==================== UTILITÁRIOS ====================
+function iniciais(nome) {
+  const p = nome.trim().split(' ');
+  return p.length === 1 ? p[0].substring(0, 2).toUpperCase() : (p[0][0] + p[p.length-1][0]).toUpperCase();
+}
+
+function calcProg(d) {
+  if (!d) return 0;
+  let t = 0, f = 0;
+  ['atrib','compsNec','prio','causas','resEsp','descAtiv'].forEach(k => { t++; if (d[k] && d[k].trim()) f++; });
+  COMPETENCIAS.forEach(c => c.aspectos.forEach(a => {
+    t++; const k = c.num + ':' + a;
+    if (d.acoes && d.acoes[k] && d.acoes[k].trim()) f++;
+  }));
+  return t > 0 ? Math.round(f / t * 100) : 0;
+}
+
+function tagStatus(s) {
+  const m = {
+    vazio: '<span class="tag t-vazio">Não iniciado</span>',
+    pendente: '<span class="tag t-pend">&#9679; Aguardando validação</span>',
+    aprovado: '<span class="tag t-aprov">&#10003; Aprovado</span>',
+    reprovado: '<span class="tag t-reprov">&#10007; Reprovado</span>'
+  };
+  return m[s] || m.vazio;
+}
+
+function esc(str) {
+  return String(str).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+// ==================== TELA SELEÇÃO ====================
+function renderSelecao() {
+  const gg = document.getElementById('grid-gestores');
+  const gp = document.getElementById('grid-profs');
+  gg.innerHTML = '';
+  gp.innerHTML = '';
+
+  GESTORES.forEach(g => {
+    const div = document.createElement('div');
+    div.className = 'perfil-card';
+    div.innerHTML = `
+      <div class="avatar av-g">${iniciais(g.nome)}</div>
+      <div class="perfil-info">
+        <div class="nome">${g.nome}</div>
+        <div class="cargo">${g.cargo}</div>
+      </div>`;
+    div.addEventListener('click', () => selecionarPerfil(g.nome, 'gestor'));
+    gg.appendChild(div);
+  });
+
+  PROFS.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'perfil-card';
+    div.innerHTML = `
+      <div class="avatar av-p">${iniciais(p.nome)}</div>
+      <div class="perfil-info">
+        <div class="nome" style="font-size:12px">${p.nome}</div>
+        <div class="cargo">Professor(a)</div>
+      </div>`;
+    div.addEventListener('click', () => selecionarPerfil(p.nome, 'prof'));
+    gp.appendChild(div);
+  });
+}
+
+function selecionarPerfil(nome, tipo) {
+  perfilSelecionado = nome;
+  tipoSelecionado = tipo;
+
+  document.querySelectorAll('.perfil-card').forEach(c => c.classList.remove('selecionado'));
+  document.querySelectorAll('.perfil-card').forEach(c => {
+    if (c.querySelector('.nome').textContent.trim() === nome) c.classList.add('selecionado');
+  });
+
+  const cargo = tipo === 'gestor' ? GESTORES.find(g => g.nome === nome).cargo : 'Professor(a)';
+  document.getElementById('sb-nome').textContent = nome;
+  document.getElementById('sb-cargo').textContent = cargo;
+  document.getElementById('senha-input').value = '';
+  document.getElementById('erro-senha').style.display = 'none';
+  document.getElementById('senha-wrap').style.display = 'flex';
+  setTimeout(() => document.getElementById('senha-input').focus(), 80);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('tela-select').classList.contains('ativa')) entrar();
+});
+
+function voltarSelecao() {
+  document.getElementById('senha-wrap').style.display = 'none';
+  perfilSelecionado = null; tipoSelecionado = null;
+  document.querySelectorAll('.perfil-card').forEach(c => c.classList.remove('selecionado'));
+}
+
+function entrar() {
+  const input = document.getElementById('senha-input').value;
+  let ok = false, cargo = '';
+
+  if (tipoSelecionado === 'gestor') {
+    const g = GESTORES.find(x => x.nome === perfilSelecionado);
+    if (g && g.senha === input) { ok = true; cargo = g.cargo; }
+  } else {
+    const p = PROFS.find(x => x.nome === perfilSelecionado);
+    if (p && p.senha === input) { ok = true; cargo = 'Professor(a)'; }
+  }
+
+  if (ok) {
+    session = { perfil: perfilSelecionado, tipo: tipoSelecionado, cargo };
+    document.getElementById('intro-header').style.display = 'none';
+    document.getElementById('tela-select').classList.remove('ativa');
+    document.getElementById('tela-app').classList.add('ativa');
+
+    const navbar = document.getElementById('navbar');
+    navbar.classList.add('visible');
+    document.getElementById('hdr-nome').textContent = perfilSelecionado;
+    const hc = document.getElementById('hdr-cargo');
+    hc.textContent = cargo;
+    hc.className = 'chip-cargo ' + (tipoSelecionado === 'gestor' ? 'chip-gestor' : 'chip-prof');
+
+    tabAtual = 0;
+    renderTabs();
+    renderTab(0);
+  } else {
+    document.getElementById('erro-senha').style.display = 'block';
+  }
+}
+
+function sair() {
+  session = {};
+  document.getElementById('intro-header').style.display = 'block';
+  document.getElementById('tela-app').classList.remove('ativa');
+  document.getElementById('tela-select').classList.add('ativa');
+  document.getElementById('navbar').classList.remove('visible');
+  voltarSelecao();
+  document.getElementById('app-content').innerHTML = '';
+}
+
+// ==================== NAVEGAÇÃO INTERNA ====================
+function renderTabs() {
+  const tabs = session.tipo === 'gestor'
+    ? ['Visão Geral', 'Monitorar Professores', 'Meu Programa de Ação']
+    : ['Meu Programa de Ação'];
+
+  const bar = document.getElementById('nav-tabs');
+  bar.innerHTML = tabs.map((t, i) =>
+    `<div class="nav-tab ${i === tabAtual ? 'ativo' : ''}" onclick="renderTab(${i})">${t}</div>`
+  ).join('');
+}
+
+function renderTab(i) {
+  tabAtual = i;
+  renderTabs();
+  const c = document.getElementById('app-content');
+  if (session.tipo === 'gestor') {
+    if (i === 0) renderVisaoGeral(c);
+    else if (i === 1) renderMonitor(c);
+    else renderFormulario(c, session.perfil + '_gestor', session.cargo);
+  } else {
+    renderFormulario(c, session.perfil, 'Professor(a)');
+  }
+}
+
+// ==================== PAINEL GESTÃO ====================
+function renderVisaoGeral(c) {
+  let total = PROFS.length, aprov = 0, pend = 0, reprov = 0, vazio = 0;
+  PROFS.forEach(p => {
+    const d = DB[p.nome];
+    if (!d || d.status === 'vazio') vazio++;
+    else if (d.status === 'aprovado') aprov++;
+    else if (d.status === 'pendente') pend++;
+    else if (d.status === 'reprovado') reprov++;
+  });
+
+  c.innerHTML = `
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">${total}</div><div class="stat-label">Total de professores</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#27500A">${aprov}</div><div class="stat-label">Programas aprovados</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#7A4500">${pend}</div><div class="stat-label">Aguardando validação</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#7A1F1F">${reprov}</div><div class="stat-label">Reprovados / em revisão</div></div>
+    </div>
+    <div class="secao">
+      <div class="secao-titulo">Bem-vindo(a), ${session.perfil}</div>
+      <div class="secao-sub">Use as abas acima para monitorar os programas dos professores ou preencher o seu próprio Programa de Ação. Os programas enviados pelos professores aparecem com status <strong>"Aguardando validação"</strong> — acesse a aba Monitorar para revisar e validar.</div>
+    </div>`;
+}
+
+function renderMonitor(c) {
+  let rows = '';
+  PROFS.forEach(p => {
+    const d = DB[p.nome] || { status: 'vazio' };
+    const prog = calcProg(d);
+    rows += `<tr>
+      <td style="font-weight:500">${p.nome}</td>
+      <td>${tagStatus(d.status)}</td>
+      <td>
+        <div class="prog-wrap">
+          <div class="prog-bar"><div class="prog-fill" style="width:${prog}%"></div></div>
+          <span class="prog-pct">${prog}%</span>
+        </div>
+      </td>
+      <td>${d.dataRev || '—'}</td>
+      <td><button class="btn btn-sm" onclick="abrirModal('${esc(p.nome)}')">&#128065; Revisar</button></td>
+    </tr>`;
+  });
+
+  c.innerHTML = `
+    <div class="secao">
+      <div class="secao-titulo" style="margin-bottom:16px">Programas de Ação dos Professores</div>
+      <table>
+        <thead><tr>
+          <th>Professor(a)</th><th>Status</th><th>Progresso</th><th>Última revisão</th><th></th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+// ==================== MODAL REVISÃO ====================
+function abrirModal(nome) {
+  const d = getDados(nome);
+  const prog = calcProg(d);
+
+  let acoesList = '';
+  COMPETENCIAS.forEach(cp => {
+    acoesList += `<div style="margin-bottom:12px">
+      <div class="modal-lbl">${cp.num}. ${cp.titulo} <span style="font-weight:400;color:#aaa">(${cp.premissa})</span></div>`;
+    cp.aspectos.forEach(a => {
+      const v = (d.acoes && d.acoes[cp.num + ':' + a]) || '';
+      acoesList += `<div style="margin-bottom:4px;padding-left:12px">
+        <span style="font-size:11px;color:#888">${a}: </span>
+        <span style="font-size:13px;color:${v ? '#1a1a1a' : '#bbb'}">${v || 'Não preenchido'}</span>
+      </div>`;
+    });
+    acoesList += '</div>';
+  });
+
+  const mbx = document.getElementById('modal-box');
+  mbx.innerHTML = `
+    <div class="modal-head">
+      <div>
+        <h2>${nome}</h2>
+        <div class="sub">Programa de Ação — Revisão da Equipe Gestora &nbsp; ${tagStatus(d.status)}</div>
+      </div>
+      <button class="btn-fechar" onclick="fecharModal()">&#215;</button>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <div class="prog-bar" style="width:200px;height:8px"><div class="prog-fill" style="width:${prog}%"></div></div>
+      <span style="font-size:13px;color:#888">${prog}% preenchido</span>
+    </div>
+
+    <div class="modal-lbl">Escola (EE)</div><div class="modal-val">${d.ee || '<em>—</em>'}</div>
+    <div class="modal-lbl">Atribuições da função</div><div class="modal-val">${d.atrib || '<em>Não preenchido</em>'}</div>
+    <div class="modal-lbl">Competências necessárias</div><div class="modal-val">${d.compsNec || '<em>Não preenchido</em>'}</div>
+    <div class="modal-divider"></div>
+    <div class="modal-lbl">Prioridades da escola</div><div class="modal-val">${d.prio || '<em>—</em>'}</div>
+    <div class="modal-lbl">Causas</div><div class="modal-val">${d.causas || '<em>—</em>'}</div>
+    <div class="modal-lbl">Resultado esperado</div><div class="modal-val">${d.resEsp || '<em>—</em>'}</div>
+    <div class="modal-lbl">Descrição da atividade na função</div><div class="modal-val">${d.descAtiv || '<em>—</em>'}</div>
+    <div class="modal-divider"></div>
+    <div class="modal-lbl">Competências e Ações</div>
+    <div style="margin-bottom:16px">${acoesList}</div>
+    <div class="modal-divider"></div>
+    <div class="modal-lbl" style="margin-bottom:6px">Feedback para o professor</div>
+    <textarea id="modal-fb" rows="3" style="width:100%;padding:9px 11px;border:1px solid #D5D2C8;border-radius:6px;font-size:13px;font-family:inherit;background:#FAFAF8;color:#1a1a1a;outline:none;resize:vertical" placeholder="Escreva aqui orientações, pontos de melhoria ou justificativa da decisão...">${d.feedback || ''}</textarea>
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button class="btn btn-ok" onclick="validar('${esc(nome)}','aprovado')">&#10003; Aprovar programa</button>
+      <button class="btn btn-no" onclick="validar('${esc(nome)}','reprovado')">&#10007; Reprovar com feedback</button>
+    </div>`;
+
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function fecharModal() { document.getElementById('modal').style.display = 'none'; }
+function fecharModalFora(e) { if (e.target === document.getElementById('modal')) fecharModal(); }
+
+function validar(nome, status) {
+  const fb = document.getElementById('modal-fb').value;
+  const d = getDados(nome);
+  d.status = status;
+  d.feedback = fb;
+  saveDB();
+  fecharModal();
+  renderMonitor(document.getElementById('app-content'));
+  mostrarToast(status === 'aprovado' ? 'Programa aprovado com sucesso!' : 'Programa reprovado — feedback registrado.');
+}
+
+// ==================== FORMULÁRIO COMPLETO ====================
+function renderFormulario(c, key, funcaoLabel) {
+  const d = getDados(key);
+  const locked = d.status === 'aprovado';
+  const dis = locked ? 'disabled' : '';
+
+  let html = '';
+
+  // Banners de status
+  if (d.status === 'aprovado') {
+    html += `<div class="status-bar sb-aprov">&#10003;&nbsp; <strong>Programa aprovado</strong> pela equipe gestora. O documento está finalizado.</div>`;
+  } else if (d.status === 'reprovado') {
+    html += `<div class="status-bar sb-reprov">&#10007;&nbsp; <strong>Programa reprovado.</strong> Revise conforme o feedback abaixo e reenvie para validação.</div>`;
+    if (d.feedback) {
+      html += `<div class="feedback-card"><strong>Feedback da equipe gestora:</strong>${d.feedback}</div>`;
+    }
+  } else if (d.status === 'pendente') {
+    html += `<div class="status-bar sb-pend">&#9679;&nbsp; Programa enviado para validação. Aguardando retorno da equipe gestora.</div>`;
+  }
+
+  // BLOCO 0 — Identificação
+  html += `<div class="secao">
+    <div class="secao-titulo">Identificação</div>
+    <div class="secao-sub">Preencha os dados de identificação do profissional e da escola.</div>
+    <div class="g4" style="margin-bottom:12px">
+      <div class="campo" style="grid-column:span 2">
+        <label>EE (Escola)</label>
+        <input id="f-ee" value="${d.ee || ''}" ${dis}>
+      </div>
+      <div class="campo">
+        <label>Nome</label>
+        <input id="f-nome" value="${d.nomeProf || key.replace('_gestor','')}" ${dis}>
+      </div>
+      <div class="campo">
+        <label>Função</label>
+        <input id="f-funcao" value="${d.funcao || funcaoLabel}" ${dis}>
+      </div>
+    </div>
+    <div class="g4">
+      <div class="campo">
+        <label>Vigência</label>
+        <input value="Anual" disabled>
+      </div>
+      <div class="campo">
+        <label>Última revisão</label>
+        <input id="f-rev" value="${d.ultimaRevisao || ''}" placeholder="dd/mm/aaaa" ${dis}>
+      </div>
+      <div class="campo">
+        <label>Data de elaboração</label>
+        <input id="f-elab" value="${d.dataElab || ''}" placeholder="dd/mm/aaaa" ${dis}>
+      </div>
+    </div>
+  </div>`;
+
+  // BLOCO 1 — Atribuições
+  html += `<div class="secao">
+    <div class="secao-titulo">1. Principais atribuições da função</div>
+    <div class="secao-sub">Caso exercer mais de uma função, registre as atribuições separadamente.</div>
+    <div class="campo">
+      <textarea id="f-atrib" rows="5" ${dis}>${d.atrib || ''}</textarea>
+    </div>
+  </div>`;
+
+  // BLOCO 2 — Competências necessárias
+  html += `<div class="secao">
+    <div class="secao-titulo">2. Competências necessárias para desempenhar as atribuições</div>
+    <div class="secao-sub">Caso exercer mais de uma função, registre as competências e habilidades necessárias separadamente.</div>
+    <div class="campo">
+      <textarea id="f-compsnec" rows="5" ${dis}>${d.compsNec || ''}</textarea>
+    </div>
+  </div>`;
+
+  // BLOCO 3 — Premissas e Competências (tabela)
+  html += `<div class="secao">
+    <div class="secao-titulo">Mapa de Competências — Premissas e Competências</div>
+    <div class="secao-sub">Referência para preenchimento do Programa de Ação (conforme Caderno Modelo Pedagógico e de Gestão).</div>
+    <div style="overflow-x:auto">
+      <table class="tabela-premissas">
+        <thead><tr><th>Premissas</th><th>Competências</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Protagonismo</strong></td><td><strong>1. Protagonismo:</strong> Promove o protagonismo juvenil, ajudando a formar pessoas autônomas, solidárias e competentes, sendo protagonista em sua própria atuação.</td></tr>
+          <tr><td rowspan="2"><strong>Formação Continuada</strong></td><td><strong>2. Domínio do Conhecimento e Contextualização:</strong> Domínio de sua área de conhecimento, sendo capaz de comunicá-la e contextualizá-la, relacionando-a à realidade do aluno, à prática, às disciplinas da Base Nacional Comum, à parte diversificada e aos Projetos de Vida.</td></tr>
+          <tr><td><strong>3. Disposição ao Autodesenvolvimento Contínuo:</strong> Busca contínua da aprendizagem e do desenvolvimento como pessoa e profissional, apresentando predisposição para reavaliar suas práticas, tecnologias, ferramentas e formas de pensar.</td></tr>
+          <tr><td><strong>Excelência em Gestão</strong></td><td><strong>4. Comprometimento com o Processo e Resultado:</strong> Demonstra determinação para planejar, executar e rever ações, de forma a atingir os resultados planejados.</td></tr>
+          <tr><td><strong>Corresponsabilidade</strong></td><td><strong>5. Relacionamento e Corresponsabilidade:</strong> Desenvolve relacionamentos positivos com alunos, professores, funcionários, direção, pais e responsáveis e atua de forma corresponsável, tendo em vista o desenvolvimento dos alunos e dos profissionais da escola.</td></tr>
+          <tr><td rowspan="2"><strong>Replicabilidade</strong></td><td><strong>6. Solução e Criatividade:</strong> Tem visão crítica e foca em solucionar os problemas que identifica, criando caminhos alternativos sempre que necessário.</td></tr>
+          <tr><td><strong>7. Difusão e Multiplicação:</strong> Difunde e compartilha boas práticas, considerando a própria atividade como parte integrante de uma rede.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  // BLOCO 4 — Prioridades
+  html += `<div class="secao">
+    <div class="secao-titulo">3. Prioridades, Causas, Resultado Esperado e Descrição da Atividade na Função</div>
+    <div class="g2" style="margin-bottom:12px">
+      <div class="campo">
+        <label>IDESP da escola (ano atual)</label>
+        <input id="f-idesp" value="${d.idesp || ''}" placeholder="Ex: 4.2" ${dis}>
+      </div>
+      <div class="campo">
+        <label>Meta simulada do IDESP</label>
+        <input id="f-metaidesp" value="${d.metaIdesp || ''}" placeholder="Ex: 4.8" ${dis}>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="campo">
+        <label>Prioridades da escola</label>
+        <textarea id="f-prio" rows="4" ${dis}>${d.prio || ''}</textarea>
+      </div>
+      <div class="campo">
+        <label>Causas</label>
+        <textarea id="f-causas" rows="4" ${dis}>${d.causas || ''}</textarea>
+      </div>
+      <div class="campo">
+        <label>Resultado esperado</label>
+        <textarea id="f-res" rows="4" ${dis}>${d.resEsp || ''}</textarea>
+      </div>
+      <div class="campo">
+        <label>Descrição da atividade na função</label>
+        <textarea id="f-desc" rows="4" ${dis}>${d.descAtiv || ''}</textarea>
+      </div>
+    </div>
+  </div>`;
+
+  // BLOCO 5 — Competências e Ações
+  html += `<div class="secao">
+    <div class="secao-titulo">4. Competências e Premissas — Sua Ação</div>
+    <div class="secao-sub">Para cada aspecto, descreva a ação concreta que você realiza ou planejará realizar em sua função.</div>`;
+  COMPETENCIAS.forEach(cp => {
+    html += `<div class="comp-bloco">
+      <div class="comp-header">${cp.premissa} &mdash; ${cp.num}. ${cp.titulo}</div>`;
+    cp.aspectos.forEach(a => {
+      const k = cp.num + ':' + a;
+      const v = (d.acoes && d.acoes[k]) || '';
+      html += `<div class="aspecto-row">
+        <div class="aspecto-nome">${a}</div>
+        <textarea class="acao-input" data-key="${k}" rows="2" ${dis}>${v}</textarea>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+
+  // BLOCO 6 — Assinaturas
+  html += `<div class="secao">
+    <div class="secao-titulo">Assinaturas</div>
+    <div class="g3">
+      <div class="campo"><label>PCG / PCA</label><input id="f-pcg" value="${d.pcg || ''}" ${dis}></div>
+      <div class="campo"><label>Diretor(a) de escola</label><input id="f-dir" value="${d.diretor || ''}" ${dis}></div>
+      <div class="campo"><label>Supervisor(a) de ensino</label><input id="f-sup" value="${d.supervisor || ''}" ${dis}></div>
+    </div>
+  </div>`;
+
+  // Barra de ações
+  if (!locked) {
+    html += `<div class="barra-acoes">
+      <button class="btn" onclick="salvar('${esc(key)}', false)">&#128190; Salvar rascunho</button>
+      <button class="btn btn-primary" onclick="salvar('${esc(key)}', true)">&#10148; Enviar para validação</button>
+    </div>`;
+  }
+
+  c.innerHTML = html;
+}
+
+function coletarFormulario(key) {
+  const d = getDados(key);
+  const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  d.ee = g('f-ee'); d.nomeProf = g('f-nome'); d.funcao = g('f-funcao');
+  d.ultimaRevisao = g('f-rev'); d.dataElab = g('f-elab');
+  d.atrib = g('f-atrib'); d.compsNec = g('f-compsnec');
+  d.idesp = g('f-idesp'); d.metaIdesp = g('f-metaidesp');
+  d.prio = g('f-prio'); d.causas = g('f-causas'); d.resEsp = g('f-res'); d.descAtiv = g('f-desc');
+  d.pcg = g('f-pcg'); d.diretor = g('f-dir'); d.supervisor = g('f-sup');
+  document.querySelectorAll('.acao-input').forEach(el => { d.acoes[el.dataset.key] = el.value; });
+  DB[key] = d;
+}
+
+function salvar(key, enviar) {
+  coletarFormulario(key);
+  const d = DB[key];
+  if (enviar) {
+    d.status = 'pendente';
+    if (!d.dataElab) d.dataElab = new Date().toLocaleDateString('pt-BR');
+  }
+  d.ultimaRevisao = new Date().toLocaleDateString('pt-BR');
+  saveDB();
+  const funcao = session.tipo === 'gestor' && key.endsWith('_gestor') ? session.cargo : 'Professor(a)';
+  renderFormulario(document.getElementById('app-content'), key, funcao);
+  mostrarToast(enviar ? 'Programa enviado para validação com sucesso!' : 'Rascunho salvo!');
+}
+
+function mostrarToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 500); }, 2800);
+}
+
+// ==================== INICIAR ====================
+renderSelecao();
+</script>
+</body>
+</html>
